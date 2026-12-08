@@ -35,6 +35,8 @@ import { DeleteLanguageCard } from "./delete-language-card"
 import { TTS_VOICES } from "@/lib/constants/tts"
 import { useStudioAccess } from "@/components/studio-access"
 import { SCRIPT_FONT_DESCRIPTORS } from "@/components/font-loader"
+import type { ScriptFont } from "@/lib/constants/script-fonts"
+import { ScriptFontRegisters, completeScriptFonts, type ScriptFontDraft } from "./script-font-registers"
 
 // The flag designer's code loads after the page is interactive (it renders on the server as its
 // trigger button); a client-side navigation shows the same button, inert, until it arrives.
@@ -73,6 +75,7 @@ interface LanguageSettingsProps {
     fontFamily?: string | null
     fontScale: number
     scriptDirection?: string | null
+    scriptFonts?: ScriptFont[]
     allowsDiacritics?: boolean
     allowForking?: boolean
     acceptRomanizedAnswers?: boolean
@@ -116,6 +119,7 @@ export function LanguageSettings({ language, isOwner = false }: LanguageSettings
 
   // Read once: tolerant of legacy invalid fields, which must not take the page down.
   const [initialTts] = useState(() => savedTts(language.metadata))
+  const [scriptFonts, setScriptFonts] = useState<ScriptFontDraft[]>(() => language.scriptFonts ?? [])
 
   const [formData, setFormData] = useState({
     name: language.name,
@@ -160,6 +164,8 @@ export function LanguageSettings({ language, isOwner = false }: LanguageSettings
         fontFamily: formData.fontFamily || null,
         fontScale: Number(formData.fontScale),
         scriptDirection: formData.scriptDirection,
+        // Registers still missing a name or a font file are not saved.
+        scriptFonts: completeScriptFonts(scriptFonts),
         allowsDiacritics: Boolean(formData.allowsDiacritics),
         allowForking: Boolean(formData.allowForking),
         acceptRomanizedAnswers: Boolean(formData.acceptRomanizedAnswers),
@@ -449,6 +455,10 @@ export function LanguageSettings({ language, isOwner = false }: LanguageSettings
                   </div>
                 )}
               </div>
+            </div>
+
+            <div className="pt-4 border-t border-border/20">
+              <ScriptFontRegisters value={scriptFonts} onChange={setScriptFonts} disabled={locked} canEdit={canEdit} />
             </div>
           </div>
 

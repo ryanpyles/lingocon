@@ -1,5 +1,6 @@
 import { z } from "zod"
 import { SCRIPT_DIRECTIONS } from "@/lib/constants/script-direction"
+import { scriptFontsSchema } from "@/lib/constants/script-fonts"
 import { assetUrlSchema, optionalExternalLinkSchema } from "./url"
 
 export const LANGUAGE_CATEGORIES = [
@@ -98,6 +99,7 @@ export const updateLanguageSchema = z.object({
   fontFamily: z.string().max(100).optional().nullable(),
   fontScale: z.number().min(0.5).max(3.0).optional(),
   scriptDirection: z.enum(SCRIPT_DIRECTIONS).optional(),
+  scriptFonts: scriptFontsSchema.optional(),
   allowsDiacritics: z.boolean().optional(),
   allowForking: z.boolean().optional(),
   acceptRomanizedAnswers: z.boolean().optional(),

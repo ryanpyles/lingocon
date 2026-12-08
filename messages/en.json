@@ -795,6 +795,18 @@
       "collaboratorsLoadFailed": "Couldn't load collaborators.",
       "visibilityOwnerOnly": "Only the project owner can change who can see it."
     },
+    "scriptFonts": {
+      "heading": "Script registers",
+      "description": "Extra fonts for other registers of the script, such as a cursive hand or a vertical setting. Each has its own file, size and direction. Texts and grammar pages can be set in one, and the editor can switch a passage to one.",
+      "empty": "No registers yet: all script text uses the main font.",
+      "nameLabel": "Register name",
+      "namePlaceholder": "e.g. Cursive",
+      "remove": "Remove register",
+      "add": "Add register",
+      "pageRegisterLabel": "Script register",
+      "pageRegisterHint": "The font this page's script text is set in.",
+      "mainFont": "Main font"
+    },
     "alphabet": {
       "pageTitle": "Alphabet",
       "pageDescription": "Manage script symbols, IPA notation, and transliteration mappings",
@@ -1272,6 +1284,8 @@
   },
   "editor": {
     "toggleCustomFont": "Toggle Custom Font",
+    "scriptRegister": "Script register",
+    "scriptRegisterMain": "Main font",
     "tableOperations": "Table Operations",
     "insertTable": "Insert Table (3x3)",
     "addColumnBefore": "Add Column Before",

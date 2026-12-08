@@ -47,6 +47,7 @@ export async function createPage(input: CreateGrammarPageInput, userId: string) 
       imageUrl: validated.imageUrl || null,
       order: validated.order,
       paradigmId: validated.paradigmId || null,
+      scriptFontId: validated.scriptFontId || null,
       languageId: validated.languageId,
     },
     include: {
@@ -96,6 +97,7 @@ export async function updatePage(input: UpdateGrammarPageCommand, userId: string
   if (validated.imageUrl !== undefined) updateData.imageUrl = validated.imageUrl || null
   if (validated.order !== undefined) updateData.order = validated.order
   if (validated.paradigmId !== undefined) updateData.paradigmId = validated.paradigmId || null
+  if (validated.scriptFontId !== undefined) updateData.scriptFontId = validated.scriptFontId || null
   updateData.updatedAt = nextRevision(expected ?? existing.updatedAt)
 
   // One conditional UPDATE: with a revision, it matches only if nobody saved since the editor

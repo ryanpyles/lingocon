@@ -7,6 +7,8 @@ import { headers } from "next/headers"
 import { PATHNAME_HEADER, withRenamedSlug } from "@/lib/project-path"
 import { StudioLayout, type StudioShellLanguage } from "../studio-layout"
 import { FontLoader } from "@/components/font-loader"
+import { ScriptFontsProvider } from "@/components/script-fonts"
+import { parseScriptFonts } from "@/lib/constants/script-fonts"
 import { getStudioNavInstalls } from "@/lib/services/module"
 import { getLanguageCounts } from "@/lib/services/language-counts"
 import { findReservedSlugTarget } from "@/lib/services/slug-reservation"
@@ -38,6 +40,7 @@ async function getLanguage(slug: string, userId: string | null) {
       fontFamily: true,
       fontScale: true,
       scriptDirection: true,
+      scriptFonts: true,
     },
   })
 
@@ -135,7 +138,7 @@ export default async function StudioLangLayout({
   return (
     <StudioLayout language={shellLanguage} moduleTabs={moduleTabs} userPermissions={userPermissions} isOwner={isOwner} hasFullAccess={admin}>
       <FontLoader fontUrl={language.fontUrl} fontFamily={language.fontFamily} fontScale={language.fontScale} scriptDirection={language.scriptDirection} />
-      {children}
+      <ScriptFontsProvider fonts={parseScriptFonts(language.scriptFonts)}>{children}</ScriptFontsProvider>
     </StudioLayout>
   )
 }

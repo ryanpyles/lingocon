@@ -795,6 +795,18 @@
       "collaboratorsLoadFailed": "N'eus ket bet gallet kargañ ar genlabourerien.",
       "visibilityOwnerOnly": "Perc'henn ar raktres hepken a c'hall cheñch piv a c'hall e welet."
     },
+    "scriptFonts": {
+      "heading": "Rejistroù skritur",
+      "description": "Fontoù ouzhpenn evit rejistroù all ar skritur, evel ul lizherennaouiñ redek pe un taolennañ a-blom. Pep hini en deus e restr, e vent hag e dro. An testennoù hag ar pajennoù yezhadur a c'hall bezañ skrivet en unan anezho, hag an embanner a c'hall cheñch un tamm testenn d'unan.",
+      "empty": "Rejistr ebet c'hoazh: an holl destenn a implij ar font pennañ.",
+      "nameLabel": "Anv ar rejistr",
+      "namePlaceholder": "sk. Redek",
+      "remove": "Dilemel ar rejistr",
+      "add": "Ouzhpennañ ur rejistr",
+      "pageRegisterLabel": "Rejistr skritur",
+      "pageRegisterHint": "Ar font implijet evit skritur ar bajenn-mañ.",
+      "mainFont": "Font pennañ"
+    },
     "alphabet": {
       "pageTitle": "Lizherenneg",
       "pageDescription": "Merañ an arouezioù skritur, an notadur LRE, hag an treuzlizherennañ",
@@ -1272,6 +1284,8 @@
   },
   "editor": {
     "toggleCustomFont": "Gweredekaat/Diweredekaat ar font personelaet",
+    "scriptRegister": "Rejistr skritur",
+    "scriptRegisterMain": "Font pennañ",
     "tableOperations": "Oberoù taolenn",
     "insertTable": "Ensoc'hañ un daolenn (3x3)",
     "addColumnBefore": "Ouzhpennañ ur bann a-raok",

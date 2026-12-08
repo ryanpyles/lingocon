@@ -7,6 +7,8 @@ import { findReservedSlugTarget } from "@/lib/services/slug-reservation"
 import { PublicLayout } from "../public-layout"
 import { getUserId } from "@/lib/auth-helpers"
 import { FontLoader } from "@/components/font-loader"
+import { ScriptFontsProvider } from "@/components/script-fonts"
+import { parseScriptFonts } from "@/lib/constants/script-fonts"
 
 async function getLanguage(slug: string, userId: string | null) {
   const language = await prisma.language.findUnique({
@@ -21,6 +23,7 @@ async function getLanguage(slug: string, userId: string | null) {
       fontFamily: true,
       fontScale: true,
       scriptDirection: true,
+      scriptFonts: true,
     },
   })
 
@@ -81,7 +84,7 @@ export default async function PublicLangLayout({
       isDevMode={isDevMode}
     >
       <FontLoader fontUrl={language.fontUrl} fontFamily={language.fontFamily} fontScale={language.fontScale} scriptDirection={language.scriptDirection} />
-      {children}
+      <ScriptFontsProvider fonts={parseScriptFonts(language.scriptFonts)}>{children}</ScriptFontsProvider>
     </PublicLayout>
   )
 }

@@ -11,6 +11,7 @@ import type { ReactNode } from "react"
 import Link from "next/link"
 import { headingId } from "@/lib/utils/tiptap-headings"
 import { isSafeHttpUrl } from "@/lib/utils/safe-url"
+import { toRegisterId } from "@/lib/constants/script-fonts"
 import { IGTBlock } from "@/components/igt-block"
 import { ParadigmEmbed } from "@/components/paradigm-embed"
 
@@ -74,12 +75,14 @@ function applyMarks(text: ReactNode, marks: TiptapMark[] | undefined, key: strin
         return <u key={k}>{inner}</u>
       case "code":
         return <code key={k}>{inner}</code>
-      case "customFont":
+      case "customFont": {
+        const register = toRegisterId(mark.attrs?.register)
         return (
-          <span key={k} className="font-custom-script" translate="no">
+          <span key={k} className="font-custom-script" translate="no" {...(register ? { "data-script-font": register } : {})}>
             {inner}
           </span>
         )
+      }
       case "link": {
         const href = safeHref(mark.attrs?.href)
         if (!href) return inner

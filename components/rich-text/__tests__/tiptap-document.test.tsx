@@ -14,6 +14,8 @@ const doc = {
       content: [
         { type: "text", text: "Bold ", marks: [{ type: "bold" }] },
         { type: "text", text: "kareth", marks: [{ type: "customFont" }] },
+        { type: "text", text: "siratu", marks: [{ type: "customFont", attrs: { register: "cursive" } }] },
+        { type: "text", text: "bad", marks: [{ type: "customFont", attrs: { register: '"]{x' } }] },
         { type: "text", text: " see " },
         { type: "wikiLink", attrs: { slug: "verbs", label: "Verbs" } },
         { type: "text", text: " and " },
@@ -40,6 +42,9 @@ describe("TiptapDocument", () => {
     render(<TiptapDocument content={doc} languageSlug="elvish" />)
     expect(screen.getByText("Bold").tagName).toBe("STRONG")
     expect(screen.getByText("kareth")).toHaveClass("font-custom-script")
+    expect(screen.getByText("kareth")).not.toHaveAttribute("data-script-font")
+    expect(screen.getByText("siratu")).toHaveAttribute("data-script-font", "cursive")
+    expect(screen.getByText("bad")).not.toHaveAttribute("data-script-font")
     expect(screen.getByRole("link", { name: "Verbs" })).toHaveAttribute("href", "/lang/elvish/grammar/verbs")
   })
 

@@ -143,6 +143,7 @@ export async function updateLanguage(input: UpdateLanguageInput, userId: string)
   if (validated.fontFamily !== undefined) updateData.fontFamily = validated.fontFamily || null
   if (validated.fontScale !== undefined) updateData.fontScale = validated.fontScale
   if (validated.scriptDirection !== undefined) updateData.scriptDirection = validated.scriptDirection
+  if (validated.scriptFonts !== undefined) updateData.scriptFonts = validated.scriptFonts
   if (validated.allowsDiacritics !== undefined) updateData.allowsDiacritics = validated.allowsDiacritics
   if (validated.allowForking !== undefined) updateData.allowForking = validated.allowForking
   if (validated.acceptRomanizedAnswers !== undefined) updateData.acceptRomanizedAnswers = validated.acceptRomanizedAnswers

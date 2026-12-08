@@ -3,6 +3,7 @@ import { getUserId, canViewLanguage } from "@/lib/auth-helpers"
 import { redirect, notFound } from "next/navigation"
 import { getTranslations } from "next-intl/server"
 import { LanguageSettings } from "./language-settings"
+import { parseScriptFonts } from "@/lib/constants/script-fonts"
 import { Collaborators, TransferOwnershipCard } from "./collaborators"
 import { ParentLanguageCard } from "./parent-language-card"
 import { getLanguageFamilyTree } from "@/app/actions/language-family"
@@ -22,6 +23,7 @@ async function findLanguage(slug: string) {
       fontFamily: true,
       fontScale: true,
       scriptDirection: true,
+      scriptFonts: true,
       allowsDiacritics: true,
       allowForking: true,
       acceptRomanizedAnswers: true,
@@ -126,6 +128,7 @@ export default async function SettingsPage({
     fontFamily: language.fontFamily,
     fontScale: language.fontScale,
     scriptDirection: language.scriptDirection,
+    scriptFonts: parseScriptFonts(language.scriptFonts),
     allowsDiacritics: language.allowsDiacritics,
     allowForking: language.allowForking,
     acceptRomanizedAnswers: language.acceptRomanizedAnswers,

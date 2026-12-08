@@ -157,7 +157,8 @@ model Language {
   fontUrl     String?  // Path to uploaded font file
   fontFamily  String?  // CSS font-family name
   fontScale   Float    @default(1.0)
-  scriptDirection String @default("ltr") // "ltr" | "rtl" | "vertical-rl" (see lib/constants/script-direction.ts)
+  scriptDirection String @default("ltr") // "ltr" | "rtl" | "vertical-rl" | "vertical-rl-sideways" (see lib/constants/script-direction.ts)
+  scriptFonts     Json?  // Extra script fonts (registers): see lib/constants/script-fonts.ts
   
   // Diacritics support - when enabled, allows diacritical variants of base letters
   allowsDiacritics Boolean @default(false)
@@ -343,6 +344,7 @@ model GrammarPage {
   imageUrl    String?  // URL to cover/feature image
   order       Int      @default(0)
   paradigmId String?  // Optional link to paradigm table
+  scriptFontId String? // Register from Language.scriptFonts this page is set in (null: main font)
   languageId  String
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
@@ -626,6 +628,7 @@ model Text {
   coverImage  String?  // URL to cover image
   published   Boolean  @default(false)
   paradigmId String?  // Optional link to paradigm table
+  scriptFontId String? // Register from Language.scriptFonts this page is set in (null: main font)
   languageId  String
   authorId    String
   createdAt   DateTime @default(now())

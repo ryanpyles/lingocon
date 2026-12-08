@@ -12,6 +12,14 @@ import { TableHeader } from "@tiptap/extension-table-header"
 import { Button } from "@/components/ui/button"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuRadioGroup,
+    DropdownMenuRadioItem,
+    DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+import { useScriptFonts } from "@/components/script-fonts"
+import {
     Bold,
     Italic,
     List,
@@ -21,6 +29,7 @@ import {
     Quote,
     Table2,
     Type,
+    ChevronDown,
     Plus,
     PencilLine,
     Trash2,
@@ -113,6 +122,7 @@ export function RichTextEditor({
     const wikiLinkDialogMounted = useOpenedOnce(isWikiLinkDialogOpen)
 
     const [initialContent] = useState(content)
+    const scriptFonts = useScriptFonts()
 
     // Stable option identities: tiptap calls setOptions (view.setProps) whenever an option differs
     // from the previous render, which used to happen on every render — i.e. every keystroke.
@@ -163,6 +173,7 @@ export function RichTextEditor({
             bold: current.isActive("bold"),
             italic: current.isActive("italic"),
             customFont: current.isActive("customFont"),
+            register: current.isActive("customFont") ? ((current.getAttributes("customFont").register as string | null) ?? null) : null,
             heading1: current.isActive("heading", { level: 1 }),
             heading2: current.isActive("heading", { level: 2 }),
             bulletList: current.isActive("bulletList"),
@@ -213,6 +224,37 @@ export function RichTextEditor({
                 >
                     <Type className="h-4 w-4" />
                 </Button>
+                {scriptFonts.length > 0 && (
+                    <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                            <Button aria-label={t("scriptRegister")}
+                                type="button"
+                                variant="ghost"
+                                size="sm"
+                                disabled={disabled}
+                                title={t("scriptRegister")}
+                                className={cn("gap-1 px-2", active?.register && "bg-secondary text-primary")}
+                            >
+                                <span className="text-xs max-w-[7rem] truncate">
+                                    {scriptFonts.find((font) => font.id === active?.register)?.name ?? t("scriptRegisterMain")}
+                                </span>
+                                <ChevronDown className="h-3 w-3" />
+                            </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="start">
+                            {/* Picking a register sets the selection in the script font, in that register. */}
+                            <DropdownMenuRadioGroup
+                                value={active?.customFont ? (active.register ?? "") : undefined}
+                                onValueChange={(value) => editor.chain().focus().setMark("customFont", { register: value || null }).run()}
+                            >
+                                <DropdownMenuRadioItem value="">{t("scriptRegisterMain")}</DropdownMenuRadioItem>
+                                {scriptFonts.map((font) => (
+                                    <DropdownMenuRadioItem key={font.id} value={font.id}>{font.name}</DropdownMenuRadioItem>
+                                ))}
+                            </DropdownMenuRadioGroup>
+                        </DropdownMenuContent>
+                    </DropdownMenu>
+                )}
 
                 <div className="w-px h-6 bg-border mx-1" />
                 <Button aria-label={t("heading1")}

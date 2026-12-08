@@ -795,6 +795,18 @@
       "collaboratorsLoadFailed": "Impossible de charger les collaborateurs.",
       "visibilityOwnerOnly": "Seul le propriétaire du projet peut modifier qui peut le voir."
     },
+    "scriptFonts": {
+      "heading": "Registres d'écriture",
+      "description": "Polices supplémentaires pour d'autres registres de l'écriture, comme une cursive ou une mise en page verticale. Chacune a son propre fichier, sa taille et son sens. Les textes et les pages de grammaire peuvent en utiliser un, et l'éditeur peut y basculer un passage.",
+      "empty": "Aucun registre pour l'instant : tout le texte utilise la police principale.",
+      "nameLabel": "Nom du registre",
+      "namePlaceholder": "ex. Cursive",
+      "remove": "Supprimer le registre",
+      "add": "Ajouter un registre",
+      "pageRegisterLabel": "Registre d'écriture",
+      "pageRegisterHint": "La police utilisée pour l'écriture de cette page.",
+      "mainFont": "Police principale"
+    },
     "alphabet": {
       "pageTitle": "Alphabet",
       "pageDescription": "Gérez les symboles d'écriture, la notation API et les correspondances de translittération",
@@ -1272,6 +1284,8 @@
   },
   "editor": {
     "toggleCustomFont": "Activer/désactiver la police personnalisée",
+    "scriptRegister": "Registre d'écriture",
+    "scriptRegisterMain": "Police principale",
     "tableOperations": "Opérations sur le tableau",
     "insertTable": "Insérer un tableau (3×3)",
     "addColumnBefore": "Ajouter une colonne avant",

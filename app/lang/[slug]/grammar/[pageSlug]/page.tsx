@@ -60,6 +60,7 @@ async function getGrammarData(languageSlug: string, pageSlug: string) {
           order: true,
           content: true,
           imageUrl: true,
+          scriptFontId: true,
         },
         orderBy: {
           order: "asc",
@@ -152,7 +153,7 @@ export default async function GrammarPage({
             <div className="flex-1 min-w-0 prose prose-slate dark:prose-invert max-w-none
               prose-headings:font-serif prose-headings:font-medium
               prose-a:text-primary prose-a:no-underline hover:prose-a:underline
-              prose-img:rounded-xl">
+              prose-img:rounded-xl" data-script-font={page.scriptFontId ?? undefined}>
               <GrammarContent content={page.content} languageSlug={slug} />
             </div>
             <GrammarTOC headings={headings} />

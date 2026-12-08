@@ -12,6 +12,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { Card } from "@/components/ui/card"
 import { ParadigmInsertDialog } from "@/components/paradigm-insert-dialog"
 import { ParadigmSelector } from "@/components/paradigm-selector"
+import { ScriptFontSelector } from "@/components/script-font-selector"
 import { FileUpload } from "@/components/ui/file-upload"
 import { RichTextEditor } from "@/components/rich-text-editor"
 import {
@@ -43,6 +44,7 @@ interface TextEditorProps {
     published?: boolean
     coverImage?: string | null
     paradigmId?: string | null
+    scriptFontId?: string | null
     /** The stored revision; sent back on save so a stale tab cannot overwrite newer content. */
     updatedAt: Date | string
   }
@@ -95,6 +97,7 @@ export function TextEditor({ languageId, languageSlug, text, readOnly = false }:
   })
   const [paradigmId, setParadigmId] = useState<string | null>(text?.paradigmId || null)
   const [coverImage, setCoverImage] = useState<string | null>(text?.coverImage || null)
+  const [scriptFontId, setScriptFontId] = useState<string | null>(text?.scriptFontId || null)
   // The stored revision this tab's draft is based on; adopted from every successful save.
   const [revision, setRevision] = useState(() => toRevision(text?.updatedAt))
   const [isConflict, setIsConflict] = useState(false)
@@ -158,6 +161,7 @@ export function TextEditor({ languageId, languageSlug, text, readOnly = false }:
           content: readContent(),
           paradigmId: paradigmId ?? null,
           coverImage: coverImage ?? null,
+          scriptFontId: scriptFontId ?? null,
           expectedUpdatedAt: revision,
         }))
 
@@ -180,6 +184,7 @@ export function TextEditor({ languageId, languageSlug, text, readOnly = false }:
         setFormData({ title: saved.title, slug: saved.slug })
         setParadigmId(saved.paradigmId ?? null)
         setCoverImage(saved.coverImage ?? null)
+        setScriptFontId(saved.scriptFontId ?? null)
         setIsConflict(false)
         toast.success(t("updatedToast"))
         // The action already revalidated (and re-rendered) this route, so no refresh. Only a
@@ -195,6 +200,7 @@ export function TextEditor({ languageId, languageSlug, text, readOnly = false }:
           content: readContent(),
           languageId,
           paradigmId: paradigmId || undefined,
+          scriptFontId: scriptFontId || undefined,
         }))
         if (coverImage !== undefined) {
           sterilizedData.coverImage = coverImage
@@ -298,6 +304,12 @@ export function TextEditor({ languageId, languageSlug, text, readOnly = false }:
               disabled={isPending || readOnly}
             />
 
+            <ScriptFontSelector
+              value={scriptFontId}
+              onValueChange={setScriptFontId}
+              disabled={isPending || readOnly}
+            />
+
             {!readOnly ? (
               <div className="space-y-2">
                 <Label>{t("coverImage")}</Label>
@@ -364,7 +376,8 @@ export function TextEditor({ languageId, languageSlug, text, readOnly = false }:
 
         <div className="space-y-2">
           <Label>{t("content")}</Label>
-          <Card className="overflow-hidden">
+          {/* The editor previews the page's register, as the public page will show it. */}
+          <Card className="overflow-hidden" data-script-font={scriptFontId ?? undefined}>
             <RichTextEditor
               content={initialContent}
               onEditorReady={(editor) => { editorRef.current = editor }}

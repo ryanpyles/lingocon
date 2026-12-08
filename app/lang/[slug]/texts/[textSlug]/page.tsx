@@ -63,6 +63,7 @@ async function getTextData(languageSlug: string, textSlug: string, userId: strin
       slug: true,
       content: true,
       coverImage: true,
+      scriptFontId: true,
       createdAt: true,
       published: true,
       author: {
@@ -218,7 +219,7 @@ export default async function PublicTextPage({
           <div className="prose prose-slate dark:prose-invert max-w-none
             prose-headings:font-serif prose-headings:font-medium
             prose-a:text-primary prose-a:no-underline hover:prose-a:underline
-            prose-img:rounded-xl">
+            prose-img:rounded-xl" data-script-font={text.scriptFontId ?? undefined}>
             <GrammarContent content={text.content} languageSlug={slug} />
           </div>
         </article>

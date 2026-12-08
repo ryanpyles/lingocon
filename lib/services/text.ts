@@ -7,6 +7,7 @@
  */
 import { TextType, type Prisma } from "@prisma/client"
 import { z } from "zod"
+import { SCRIPT_FONT_ID_PATTERN } from "@/lib/constants/script-fonts"
 import { prisma } from "@/lib/prisma"
 import { canEditScope } from "@/lib/auth-helpers"
 import { NotFoundError, UnauthorizedError } from "@/lib/errors"
@@ -27,6 +28,7 @@ const textFieldsSchema = z.object({
   fileSize: z.number().int().nonnegative().optional().nullable(),
   coverImage: mediaUrlSchema.optional().nullable().or(z.literal("")),
   paradigmId: z.string().optional().nullable(),
+  scriptFontId: z.string().regex(SCRIPT_FONT_ID_PATTERN).optional().nullable().or(z.literal("")),
 })
 const textUpdateSchema = textFieldsSchema.partial()
 
@@ -42,6 +44,8 @@ export interface CreateTextInput {
   /** Ignored: texts are always published. Accepted so older clients keep working. */
   published?: boolean
   paradigmId?: string | null
+  /** Register from Language.scriptFonts the text is set in; null or "" for the main font. */
+  scriptFontId?: string | null
   languageId: string
 }
 
@@ -105,6 +109,7 @@ export async function createText(input: CreateTextInput, userId: string) {
       coverImage: fields.coverImage || undefined,
       published: true,
       paradigmId: fields.paradigmId || null,
+      scriptFontId: fields.scriptFontId || null,
       languageId: input.languageId,
       authorId: userId,
     },
@@ -151,6 +156,7 @@ export async function updateText(id: string, data: UpdateTextInput, userId: stri
         published: true,
         slug,
         paradigmId: fields.paradigmId !== undefined ? (fields.paradigmId || null) : text.paradigmId,
+        ...(fields.scriptFontId !== undefined && { scriptFontId: fields.scriptFontId || null }),
         updatedAt: nextRevision(expected ?? text.updatedAt),
       },
     })

@@ -43,6 +43,7 @@ async function getText(languageSlug: string, textSlug: string, userId: string | 
       published: true,
       coverImage: true,
       paradigmId: true,
+      scriptFontId: true,
       // The editor's revision token (optimistic concurrency on save).
       updatedAt: true,
     },

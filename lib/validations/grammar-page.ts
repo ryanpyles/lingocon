@@ -1,4 +1,5 @@
 import { z } from "zod"
+import { SCRIPT_FONT_ID_PATTERN } from "@/lib/constants/script-fonts"
 
 export const createGrammarPageSchema = z.object({
   title: z.string().min(1, "Title is required").max(200),
@@ -11,6 +12,7 @@ export const createGrammarPageSchema = z.object({
   imageUrl: z.string().url().optional().nullable(),
   order: z.number().int().default(0),
   paradigmId: z.string().optional().nullable(),
+  scriptFontId: z.string().regex(SCRIPT_FONT_ID_PATTERN).optional().nullable().or(z.literal("")),
   languageId: z.string().min(1),
 })
 
@@ -27,6 +29,7 @@ export const updateGrammarPageSchema = z.object({
   imageUrl: z.string().url().optional().nullable(),
   order: z.number().int().optional(),
   paradigmId: z.string().optional().nullable(),
+  scriptFontId: z.string().regex(SCRIPT_FONT_ID_PATTERN).optional().nullable().or(z.literal("")),
   languageId: z.string().min(1),
 })
 

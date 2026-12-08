@@ -18,6 +18,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Card } from "@/components/ui/card"
 import { ParadigmInsertDialog } from "@/components/paradigm-insert-dialog"
+import { ScriptFontSelector } from "@/components/script-font-selector"
 import { FileUpload } from "@/components/ui/file-upload"
 import {
   Dialog,
@@ -73,6 +74,7 @@ export function GrammarEditor({
   const [title, setTitle] = useState(page?.title || "")
   const [slug, setSlug] = useState(page?.slug || "")
   const [imageUrl, setImageUrl] = useState<string | null>(page?.imageUrl || null)
+  const [scriptFontId, setScriptFontId] = useState<string | null>(page?.scriptFontId || null)
   // The stored revision this tab's draft is based on; adopted from every successful save.
   const [revision, setRevision] = useState(() => toRevision(page?.updatedAt))
   const [isConflict, setIsConflict] = useState(false)
@@ -119,6 +121,7 @@ export function GrammarEditor({
           content: readContent(),
           languageId,
           imageUrl: imageUrl ?? null,
+          scriptFontId: scriptFontId ?? null,
           expectedUpdatedAt: revision,
         }))
 
@@ -141,6 +144,7 @@ export function GrammarEditor({
         setTitle(saved.title)
         setSlug(saved.slug)
         setImageUrl(saved.imageUrl ?? null)
+        setScriptFontId(saved.scriptFontId ?? null)
         setIsConflict(false)
         setIsDirty(false)
         toast.success(t("updatedToast"))
@@ -158,6 +162,7 @@ export function GrammarEditor({
           order,
           languageId,
           imageUrl: imageUrl || undefined,
+          scriptFontId: scriptFontId || undefined,
         }))
 
         const result = await createGrammarPage(sterilizedData)
@@ -282,10 +287,20 @@ export function GrammarEditor({
                 <img src={imageUrl} alt={t("coverImage")} className="aspect-video w-full max-w-xs rounded-xl border border-border/40 object-cover" />
               </div>
             ) : null}
+
+            <ScriptFontSelector
+              value={scriptFontId}
+              onValueChange={(value) => {
+                setScriptFontId(value)
+                setIsDirty(true)
+              }}
+              disabled={isPending || !canEdit}
+            />
           </div>
         </Card>
 
-        <Card className="overflow-hidden">
+        {/* The editor previews the page's register, as the public page will show it. */}
+        <Card className="overflow-hidden" data-script-font={scriptFontId ?? undefined}>
           <RichTextEditor
             content={initialContent}
             onEditorReady={(editor) => {
